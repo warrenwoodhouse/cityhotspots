@@ -178,3 +178,11 @@ footer { padding: 30px 0 50px; color: var(--muted); border-top: 1px solid var(--
   .filters { grid-template-columns: 1fr; }
   .hero { padding-top: 42px; }
 }
+
+.venue.shared-highlight {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(242,181,68,.35), var(--shadow);
+}
+
+.source,.attribution{color:var(--muted);font-size:.9rem}
+.attribution{text-align:center;padding:1rem}

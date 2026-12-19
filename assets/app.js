@@ -122,10 +122,11 @@
     const myRating = state.ratings[venue.slug] || 0;
 
     return `
-      <article class="venue">
+      <article class="venue" id="venue-${venue.slug}" data-venue-card="${venue.slug}">
         <h3>${escapeHtml(venue.name)}</h3>
         <p class="meta">${escapeHtml(venue.area)}, ${escapeHtml(venue.city)} · ${escapeHtml(venue.category)}</p>
         <p>${escapeHtml(venue.blurb)}</p>
+        ${venue.source ? `<p class="source">Source: ${escapeHtml(venue.source)} contributors</p>` : ""}
         <div class="pills">
           ${isNew ? '<span class="pill new">Never visited</span>' : `<span class="pill">${points} visited points</span>`}
           ${isUnrated ? '<span class="pill hot">Unrated</span>' : `<span class="pill">★ ${rating.rating.toFixed(1)} (${rating.count})</span>`}
@@ -135,6 +136,9 @@
         <button class="primary" type="button" data-checkin="${venue.slug}" ${checkedToday ? "disabled" : ""}>
           ${checkedToday ? "Checked in today" : "Check in"}
         </button>
+        <button class="secondary" type="button" data-share="${venue.slug}">Share place</button>
+        <button class="secondary" type="button" data-map-provider="google" data-map-venue="${venue.slug}">Google Maps</button>
+        <button class="secondary" type="button" data-map-provider="apple" data-map-venue="${venue.slug}">Apple Maps</button>
         ${visits ? `
           <div class="stars" aria-label="Rate ${escapeHtml(venue.name)}">
             ${[1,2,3,4,5].map((star) => `
@@ -214,6 +218,12 @@
     document.querySelectorAll("[data-rate]").forEach((button) => {
       button.addEventListener("click", () => rate(button.dataset.rate, Number(button.dataset.stars)));
     });
+    document.querySelectorAll("[data-share]").forEach((button) => {
+      button.addEventListener("click", () => shareVenue(button.dataset.share));
+    });
+    document.querySelectorAll("[data-map-provider]").forEach((button) => {
+      button.addEventListener("click", () => openInMaps(button.dataset.mapVenue, button.dataset.mapProvider));
+    });
   }
 
   function pointsEarnedToday() {
@@ -255,6 +265,74 @@
     saveState();
     render();
     toast(`Rated ${venueBySlug(slug)?.name || "venue"} ${stars} star${stars === 1 ? "" : "s"}.`);
+  }
+
+
+
+  function openInMaps(slug, provider) {
+    const venue = venueBySlug(slug);
+    if (!venue) return;
+    const query = encodeURIComponent(`${venue.name} ${venue.area} ${venue.city}`);
+    const url = provider === "apple"
+      ? `https://maps.apple.com/?q=${query}`
+      : `https://www.google.com/maps/search/?api=1&query=${query}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  function venueUrl(slug) {
+    const url = new URL(window.location.href);
+    url.search = "";
+    url.hash = "";
+    url.searchParams.set("venue", slug);
+    return url.toString();
+  }
+
+  async function shareVenue(slug) {
+    const venue = venueBySlug(slug);
+    if (!venue) return;
+
+    const url = venueUrl(slug);
+    const shareData = {
+      title: `${venue.name} — City Hotspots`,
+      text: `Discover ${venue.name} in ${venue.city} on City Hotspots. Undiscovered places glow first.`,
+      url
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        toast(`Shared ${venue.name}.`);
+        return;
+      }
+      throw new Error("Web Share API unavailable");
+    } catch (error) {
+      if (error?.name === "AbortError") return;
+      try {
+        await navigator.clipboard.writeText(url);
+        toast(`Link copied for ${venue.name}.`);
+      } catch {
+        window.prompt(`Copy this link to ${venue.name}:`, url);
+      }
+    }
+  }
+
+  function openSharedVenue() {
+    const slug = new URLSearchParams(window.location.search).get("venue");
+    if (!slug || !venueBySlug(slug)) return;
+
+    document.getElementById("filter-city").value = "";
+    document.getElementById("filter-category").value = "";
+    document.getElementById("filter-search").value = "";
+    document.querySelector('[data-tab="discover"]')?.click();
+    render();
+
+    window.requestAnimationFrame(() => {
+      const card = document.querySelector(`#panel-discover [data-venue-card="${CSS.escape(slug)}"]`);
+      if (!card) return;
+      card.classList.add("shared-highlight");
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      window.setTimeout(() => card.classList.remove("shared-highlight"), 4200);
+    });
   }
 
   function setupTabs() {
@@ -351,6 +429,8 @@
     document.getElementById(id).addEventListener("input", render);
   });
   render();
+  openSharedVenue();
+  window.addEventListener("popstate", openSharedVenue);
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
