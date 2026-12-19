@@ -1,0 +1,20 @@
+# Copy this to a private deployment configuration.
+# Do not put secrets in this file.
+
+name = "city-hotspots-api"
+main = "worker.js"
+compatibility_date = "2026-12-19"
+
+[vars]
+META_APP_ID = ""
+ALLOWED_ORIGIN = "https://warrenwoodhouse.github.io"
+GRAPH_VERSION = "v26.0"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "city-hotspots"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Store these as Worker secrets, never in Git:
+# META_APP_SECRET
+# SESSION_SECRET
