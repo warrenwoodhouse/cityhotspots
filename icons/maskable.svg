@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="City Hotspots">
+  <rect width="512" height="512" fill="#123c33"/>
+  <circle cx="256" cy="218" r="104" fill="#f2b544"/>
+  <circle cx="256" cy="218" r="50" fill="#fffaf0"/>
+  <path d="M256 392c-64-70-104-124-104-174 0-58 46-102 104-102s104 44 104 102c0 50-40 104-104 174Z" fill="none" stroke="#ef6f5c" stroke-width="30" stroke-linejoin="round"/>
+</svg>
