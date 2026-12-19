@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c33">
+  <meta name="description" content="City Hotspots surfaces unvisited and unrated places first. Check in, earn points and badges, and help overlooked venues get discovered.">
+  <title>City Hotspots — Undiscovered first</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Undiscovered first</p>
+      <h1>City Hotspots</h1>
+      <p class="lede">Popular places can wait. City Hotspots puts unvisited and unrated venues at the front, so overlooked places get their moment to become reality.</p>
+      <div class="hero-stats" aria-label="Your progress summary">
+        <div><strong id="stat-points">0</strong><span>points</span></div>
+        <div><strong id="stat-checkins">0</strong><span>check-ins</span></div>
+        <div><strong id="stat-badges">0</strong><span>badges</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" aria-label="City Hotspots sections">
+      <button class="tab active" data-tab="discover" type="button">Discover</button>
+      <button class="tab" data-tab="popular" type="button">Popular</button>
+      <button class="tab" data-tab="passport" type="button">Passport</button>
+      <button class="tab" data-tab="account" type="button">Account</button>
+    </nav>
+
+    <section id="panel-discover" class="panel active" aria-labelledby="discover-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="discover-heading">Waiting to be discovered</h2>
+          <p>Never-visited and unrated places come first. Pioneer check-ins earn the biggest points.</p>
+        </div>
+      </div>
+      <div class="filters">
+        <label>City
+          <select id="filter-city"></select>
+        </label>
+        <label>Category
+          <select id="filter-category"></select>
+        </label>
+        <label>Search
+          <input id="filter-search" type="search" placeholder="Search places…" autocomplete="off">
+        </label>
+      </div>
+      <div id="discover-list" class="venue-grid"></div>
+    </section>
+
+    <section id="panel-popular" class="panel" aria-labelledby="popular-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="popular-heading">Popular places</h2>
+          <p>These venues have already been found. They still earn visited points, but they do not dominate discovery.</p>
+        </div>
+      </div>
+      <div id="popular-list" class="venue-grid"></div>
+    </section>
+
+    <section id="panel-passport" class="panel" aria-labelledby="passport-heading">
+      <h2 id="passport-heading">Explorer passport</h2>
+      <div id="passport-summary" class="card"></div>
+      <h3>Badges</h3>
+      <div id="badge-list" class="badge-grid"></div>
+      <h3>Recent check-ins</h3>
+      <div id="recent-list" class="card"></div>
+    </section>
+
+    <section id="panel-account" class="panel" aria-labelledby="account-heading">
+      <h2 id="account-heading">Account</h2>
+      <div class="card">
+        <h3>Continue with Meta</h3>
+        <p id="meta-status">Meta login is prepared but not switched on yet. Add the public Meta App ID and backend address in <code>assets/config.js</code> after creating the free Meta developer app.</p>
+        <button id="meta-login" class="primary" type="button">Continue with Meta</button>
+        <p class="small">You will never be asked for your Meta password here. Login happens through Meta’s own consent flow. The Meta App Secret must stay on the backend and must never be put in this repository.</p>
+      </div>
+      <div class="card">
+        <h3>Guest progress</h3>
+        <p>Until the backend is live, check-ins, ratings, points and badges are saved only in this browser.</p>
+        <button id="reset-progress" type="button">Reset prototype progress</button>
+        <button id="delete-local-data" class="danger" type="button">Delete my local data</button>
+      </div>
+      <div class="card">
+        <h3>Privacy and deletion</h3>
+        <p><a href="privacy.html">Privacy notice</a> · <a href="data-deletion.html">Data deletion</a> · <a href="idea/">Original idea page</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>City Hotspots by Warren Woodhouse. First we exist. Then we get discovered.</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/config.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
